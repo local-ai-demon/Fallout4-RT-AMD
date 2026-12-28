@@ -18,7 +18,7 @@ from the original project's page.*
 
 ## Download and install (beta)
 
-**[Download the latest release](https://github.com/local-ai-demon/Fallout4-RT/releases)**, unpack the whole zip, then:
+**[Download the latest release](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases)**, unpack the whole zip, then:
 
 - **Linux** (tested): `./install.sh "/path/to/Fallout 4"`, then `./start-linux.sh "/path/to/Fallout 4"`. Needs Steam's Proton Experimental.
 - **Windows** (not tested on a real Windows PC yet): run `Install.exe`, then start the game as usual.

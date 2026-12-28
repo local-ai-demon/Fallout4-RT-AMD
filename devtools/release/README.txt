@@ -39,7 +39,7 @@ Windows: run Uninstall.bat.   Linux: ./install.sh --uninstall "/path/to/Fallout 
 f4rhi.log, f4rhi.ini and f4rhi_pipelines.bin in the game folder can then be deleted.
 
 PROBLEMS
-f4rhi.log in the game folder says what went wrong. Project page: https://github.com/local-ai-demon/Fallout4-RT
+f4rhi.log in the game folder says what went wrong. Project page: https://github.com/local-ai-demon/Fallout4-RT-AMD
 
 CREDITS
 Based on Fallout4-RT by theSchizz92 and the f4rhi contributors: https://github.com/theSchizz92/Fallout4-RT

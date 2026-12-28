@@ -12,10 +12,10 @@ Nothing third-party is included. Make a toolchain folder next to this repository
 | `fxc` | `fxc.exe` and `d3dcompiler_47.dll` from the Windows SDK, for the GGX table |
 | `fsrsdk` | AMD's FidelityFX SDK 2.4 |
 
-With `<parent>` the folder that holds both this repository (`Fallout4-RT`) and `toolchain`:
+With `<parent>` the folder that holds both this repository (`Fallout4-RT-AMD`) and `toolchain`:
 
-    podman build -t f4rt-build Fallout4-RT/devtools/linux
-    podman run --rm -v <parent>:/w:z f4rt-build python3 -I /w/Fallout4-RT/devtools/linux/ggx_table.py /w/Fallout4-RT /w/toolchain
-    podman run --rm -v <parent>:/w:z f4rt-build python3 -I /w/Fallout4-RT/devtools/linux/build_linux.py /w/Fallout4-RT /w/toolchain
+    podman build -t f4rt-build Fallout4-RT-AMD/devtools/linux
+    podman run --rm -v <parent>:/w:z f4rt-build python3 -I /w/Fallout4-RT-AMD/devtools/linux/ggx_table.py /w/Fallout4-RT-AMD /w/toolchain
+    podman run --rm -v <parent>:/w:z f4rt-build python3 -I /w/Fallout4-RT-AMD/devtools/linux/build_linux.py /w/Fallout4-RT-AMD /w/toolchain
 
 The result is `rhi/out/f4rhi.dll`, without DLSS, Reflex and NRD.
