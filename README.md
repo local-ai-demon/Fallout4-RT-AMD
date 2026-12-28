@@ -246,7 +246,7 @@ need an NVIDIA card; some need files made from your game data in `.local\`.
   Direct3D 12 renderer, the ray tracing and everything else this version starts from.
 - [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), by momusdigital and the contributors named in
   `CREDITS.md`: the decompiled source.
-- The changes for AMD cards were written with Claude Code.
+- Claude Code significantly helped throughout. 
 
 ## Licence
 
