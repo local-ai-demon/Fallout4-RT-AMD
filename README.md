@@ -16,6 +16,17 @@ from the original project's page.*
 > See `docs\port\fsr.md`, `docs\port\amd_rt.md` and `devtools\linux\README.md`.
 > Tested on one Radeon RX 7900 XTX under Linux with Proton. Not tested: RDNA 4, NVIDIA and Intel cards, Windows, HDR output.
 
+## Download and install (beta)
+
+**[Download the latest release](https://github.com/local-ai-demon/Fallout4-RT/releases)**, unpack the whole zip, then:
+
+- **Linux** (tested): `./install.sh "/path/to/Fallout 4"`, then `./start-linux.sh "/path/to/Fallout 4"`. Needs Steam's Proton Experimental.
+- **Windows** (not tested on a real Windows PC yet): run `Install.exe`, then start the game as usual.
+
+You need your own **GOG copy of Fallout 4, version 1.10.163**, with its original exe. Steam's exe and newer game versions do not work. The installer
+patches your own `Fallout4.exe`, keeps the original as `Fallout4_original.exe`, can undo everything, and changes nothing if the exe is not the
+right one. No game file is in the download. Back up your saves first. `devtools/release` has the source of the installers.
+
 ## Ray tracing off and on, with frame rates
 
 Radeon RX 7900 XTX, Core i9-13900KF, Linux with Proton, 2560 x 1440. Average frames a second:
@@ -29,7 +40,8 @@ Radeon RX 7900 XTX, Core i9-13900KF, Linux with Proton, 2560 x 1440. Average fra
 | The Third Rail entrance, Goodneighbor | 573 | 545 | 152 | **227** |
 
 FSR is the Quality mode (drawn at 1707 x 960); without it the game is drawn at full size. Each number is the average of two runs
-of 8 seconds with a still camera and no frame cap; the two differed by 10% at most. Expect less in motion and in fights. With ray tracing
+of 8 seconds with a still camera and no frame cap; the two differed by 10% at most. Expect less in motion and in fights. The game's own
+detail settings were its built-in defaults, close to the Medium preset; High and Ultra will be slower. With ray tracing
 off the graphics card is not the limit in these views, so FSR gains little or nothing. "RT off" is this renderer with its ray tracing switched off,
 not the original game.
 
@@ -102,8 +114,8 @@ out in Direct3D 12 by a module of our own (`f4rhi.dll`, source in `rhi\`), and o
 `docs\port\CHANGES.md` describes every change: what, how and why. `docs\release\RELEASE_NOTES_1.0.md` is the short
 form: what 1.0 is, how to install it, the Display rows, known issues, how to go back.
 
-**Source only.** There are no game files, no executables, no shader bytecode and no third-party SDK files here. You
-need your own copy of the game, and you build your own executable from it. Read upstream's README
+**This repository is source only.** There are no game files, no executables, no shader bytecode and no third-party SDK files here. You
+need your own copy of the game, and you build your own executable from it, or let the release's installer patch it. Read upstream's README
 (`README_f4_decomp.md`) first: everything it says about what the decompilation is, and is not, applies here too.
 Read `LICENSE-f4rhi.md` for what is licensed and what is not.
 
