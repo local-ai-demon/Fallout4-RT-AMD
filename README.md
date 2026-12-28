@@ -33,6 +33,10 @@ of 8 seconds with a still camera and no frame cap; the two differed by 10% at mo
 off the graphics card is not the limit in these views, so FSR gains little or nothing. "RT off" is this renderer with its ray tracing switched off,
 not the original game.
 
+**For more frames with ray tracing on**, a lower FSR mode will likely help: Balanced draws at 1507 x 847 and Performance at 1280 x 720, about 22%
+and 44% fewer pixels than Quality, for a softer picture. The gain has not been measured in these views, and it is smaller where the processor is the
+limit. The mode is "Upscaling" in the game's Settings > Display menu.
+
 Left: ray tracing off. Right: on, at the default settings. Both with FSR Quality. FSR Ray Regeneration is not shown: it needs an
 RDNA 4 card and has never been run.
 
