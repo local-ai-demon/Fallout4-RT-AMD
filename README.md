@@ -1,83 +1,133 @@
-# Fallout 4 (PC 1.10.163) on Direct3D 12 with ray tracing
+<div align="center">
+
+# Fallout 4 RT for AMD
+
+**Real ray tracing and AMD FSR for Fallout 4, made to run on Radeon cards.**
+
+Lamps that cast shadows. Alleys that are actually dark. Firelight that glows on brick.<br>
+The same Commonwealth you know, lit the way it should have been.
+
+[![Release](https://img.shields.io/github/v/release/local-ai-demon/Fallout4-RT-AMD?include_prereleases&label=download&color=red)](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases)
+[![Issues](https://img.shields.io/github/issues/local-ai-demon/Fallout4-RT-AMD)](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues)
+
+### [Download](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases) &nbsp;|&nbsp; [Install](#install) &nbsp;|&nbsp; [Pictures](#see-the-difference) &nbsp;|&nbsp; [FPS](#how-fast-is-it) &nbsp;|&nbsp; [Help](#something-wrong)
+
+![Diamond City market, night: ray tracing off (left) and on (right)](docs/images/rt_market.jpg)
+
+*Diamond City at night. Left: ray tracing off. Right: ray tracing on.*
+
+</div>
+
+> [!NOTE]
+> **This is a beta, tested on one PC:** a Radeon RX 7900 XTX on Linux with Proton. It has not been tried on Windows, on RX 9000 (RDNA 4),
+> NVIDIA or Intel cards, or with HDR output.
+
+## What you get
+
+| | |
+|---|---|
+| **Ray-traced sunlight** | Soft sun shadows that reach the whole street, and sun shafts traced through the scene |
+| **Ray-traced lamps** | Lamps, bulbs and fires cast real shadows from people, pipes and furniture |
+| **Bounced light** | Light bounces once off walls and floors, so shade looks like shade instead of a flat grey |
+| **AMD FSR upscaling** | Gets back much of the fps that ray tracing costs. The menu has Auto, DLSS and FSR |
+| **Smoother play** | Work against stutter, shorter loads, and fixes for playing above 60 fps |
+| **Settings in the game** | Everything is in the normal Settings > Display menu |
+
+Ray-traced metal reflections are there too, off by default. Turn on "Reflections" in the Display menu to try them.
+
+## Will it run on my PC?
+
+| You have | Does it work? |
+|---|---|
+| **GOG Fallout 4, version 1.10.163**, with its original exe | **Yes, this is the one you need** |
+| Steam's Fallout 4, or a newer version of the game | No. The installer stops and changes nothing |
+| Radeon RX 7000 (RDNA 3) | Yes. Tested on an RX 7900 XTX |
+| Radeon RX 9000 (RDNA 4) | Should work, not tested. [What to expect](#got-an-rx-9000-card) |
+| NVIDIA or Intel card with ray tracing | Not tested. The download has no DLSS files |
+| Linux with Proton | Yes, tested |
+| Windows 10 or 11, 64-bit | Should work, not tested on a real Windows PC yet |
+| F4SE and other mods that hook the exe | Not tested, and F4SE probably will not work |
+
+## Install
+
+**Back up your saves first.** Then [download the latest release](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases) and unpack the whole zip.
+
+**Linux** (needs Steam with Proton Experimental installed)
+
+```bash
+./install.sh "/path/to/Fallout 4"
+./start-linux.sh "/path/to/Fallout 4"
+```
+
+**Windows**
+
+1. Run `Install.exe` and check the game folder it shows.
+2. Start the game as usual.
+
+**Is it safe for my game?** The installer patches your own `Fallout4.exe`, keeps the original as `Fallout4_original.exe`, and can undo everything:
+`Uninstall.bat` on Windows, `./install.sh --uninstall` on Linux. If your exe is not the right one, it changes nothing. There is no game file in the
+download, and the installers' source is in `devtools/release`.
+
+The first minutes stutter while the game prepares its shaders. That goes away and is remembered for next time.
+
+## See the difference
+
+Left: ray tracing off. Right: on, at the default settings. Both use FSR Quality.
+
+**The Prydwen.** The crew, the power armour and the pipes finally cast shadows.
+
+![The Prydwen, main deck: ray tracing off (left) and on (right)](docs/images/rt_prydwen.jpg)
+
+**Faneuil Hall street, by day.** Tall buildings shade the street, and the buildings behind it.
+
+![Faneuil Hall street, day: ray tracing off (left) and on (right)](docs/images/rt_street.jpg)
+
+**Faneuil Hall courtyard, by day.** The shaded side goes dark, and the fire stands out.
+
+![Faneuil Hall courtyard, day: ray tracing off (left) and on (right)](docs/images/rt_square.jpg)
+
+**The Third Rail entrance, Goodneighbor.** One lamp, and everything around it throws a shadow.
+
+![The Third Rail entrance, Goodneighbor: ray tracing off (left) and on (right)](docs/images/rt_rail.jpg)
+
+**Want to see it move?** This video from the original project shows the original game (left) and ray tracing with DLSS Quality (right), same walk, in 4K:
 
 [![Fallout 4: original vs ray traced, side by side](https://img.youtube.com/vi/HeRGV1puz4U/maxresdefault.jpg)](https://youtu.be/HeRGV1puz4U)
 
+## How fast is it?
 
-*Original (left) and ray traced with DLSS Quality (right), same walk, 4K. Click to watch. The video comes
-from the original project's page.*
+Average fps on a **Radeon RX 7900 XTX** at 2560 x 1440 (Core i9-13900KF, Linux with Proton):
 
-> **This is a modified version of [theSchizz92/Fallout4-RT](https://github.com/theSchizz92/Fallout4-RT)** that adds support for
-> AMD Radeon cards. That project made the Direct3D 12 renderer and the ray tracing; it in turn stands on
-> [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), the decompilation of the game. Neither project is
-> responsible for the changes made here.
->
-> Added here: a build without NVIDIA's SDKs, FSR upscaling with an Auto / DLSS / FSR setting, faster ray tracing on RDNA 3,
-> an optional hook for FSR Ray Regeneration on RDNA 4 (**never run yet**), and a Linux build.
-> See `docs\port\fsr.md`, `docs\port\amd_rt.md` and `devtools\linux\README.md`.
-> Tested on one Radeon RX 7900 XTX under Linux with Proton. Not tested: RDNA 4, NVIDIA and Intel cards, Windows, HDR output.
-
-## Download and install (beta)
-
-**[Download the latest release](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases)**, unpack the whole zip, then:
-
-- **Linux** (tested): `./install.sh "/path/to/Fallout 4"`, then `./start-linux.sh "/path/to/Fallout 4"`. Needs Steam's Proton Experimental.
-- **Windows** (not tested on a real Windows PC yet): run `Install.exe`, then start the game as usual.
-
-You need your own **GOG copy of Fallout 4, version 1.10.163**, with its original exe. Steam's exe and newer game versions do not work. The installer
-patches your own `Fallout4.exe`, keeps the original as `Fallout4_original.exe`, can undo everything, and changes nothing if the exe is not the
-right one. No game file is in the download. Back up your saves first. `devtools/release` has the source of the installers.
-
-## Ray tracing off and on, with frame rates
-
-Radeon RX 7900 XTX, Core i9-13900KF, Linux with Proton, 2560 x 1440. Average frames a second:
-
-| View | RT off | RT off + FSR | RT on | RT on + FSR |
-|---|---|---|---|---|
+| Place | RT off | RT off + FSR | RT on | **RT on + FSR** |
+|---|:---:|:---:|:---:|:---:|
 | Diamond City market, night | 137 | 133 | 49 | **84** |
 | The Prydwen, main deck | 242 | 237 | 116 | **150** |
 | Faneuil Hall street, day | 108 | 104 | 103 | **124** |
 | Faneuil Hall courtyard, day | 127 | 131 | 95 | **145** |
 | The Third Rail entrance, Goodneighbor | 573 | 545 | 152 | **227** |
 
-FSR is the Quality mode (drawn at 1707 x 960); without it the game is drawn at full size. Each number is the average of two runs
-of 8 seconds with a still camera and no frame cap; the two differed by 10% at most. Expect less in motion and in fights. The game's own
-detail settings were its built-in defaults, close to the Medium preset; High and Ultra will be slower. With ray tracing
-off the graphics card is not the limit in these views, so FSR gains little or nothing. "RT off" is this renderer with its ray tracing switched off,
-not the original game.
+**In short: with ray tracing on, FSR gives you 20% to 71% more fps.** Expect less than these numbers while moving and in fights.
 
-**For more frames with ray tracing on**, a lower FSR mode will likely help: Balanced draws at 1507 x 847 and Performance at 1280 x 720, about 22%
-and 44% fewer pixels than Quality, for a softer picture. The gain has not been measured in these views, and it is smaller where the processor is the
-limit. The mode is "Upscaling" in the game's Settings > Display menu.
+> [!TIP]
+> **Need more fps?** Set **Upscaling** to **Balanced** or **Performance** in Settings > Display. They draw about 22% and 44% fewer pixels than Quality, so
+> they will likely be faster with ray tracing on, for a softer picture. The gain has not been measured in these places.
 
-Left: ray tracing off. Right: on, at the default settings. Both with FSR Quality. FSR Ray Regeneration is not shown: it needs an
-RDNA 4 card and has never been run.
+<details>
+<summary><b>How these numbers were measured</b></summary>
 
-**Diamond City market, night**
+- FSR is the Quality mode, drawn at 1707 x 960. Without FSR the game is drawn at full size. Balanced draws at 1507 x 847 and Performance at 1280 x 720.
+- Each number is the average of two runs of 8 seconds with a still camera and no frame cap. The two runs differed by 10% at most.
+- The game's own detail settings were its built-in defaults, close to the Medium preset. High and Ultra will be slower.
+- With ray tracing off, the graphics card is not the limit in these places, so FSR gains little or nothing. A lower FSR mode also gains less wherever the processor is the limit.
+- "RT off" is this renderer with its ray tracing switched off, not the original game.
+- FSR Ray Regeneration is not shown: it needs an RDNA 4 card and has never been run.
 
-![Diamond City market, night: ray tracing off (left) and on (right)](docs/images/rt_market.jpg)
+</details>
 
-**The Prydwen, main deck**
+## Got an RX 9000 card?
 
-![The Prydwen, main deck: ray tracing off (left) and on (right)](docs/images/rt_prydwen.jpg)
-
-**Faneuil Hall street, day**
-
-![Faneuil Hall street, day: ray tracing off (left) and on (right)](docs/images/rt_street.jpg)
-
-**Faneuil Hall courtyard, day**
-
-![Faneuil Hall courtyard, day: ray tracing off (left) and on (right)](docs/images/rt_square.jpg)
-
-**The Third Rail entrance, Goodneighbor**
-
-![The Third Rail entrance, Goodneighbor: ray tracing off (left) and on (right)](docs/images/rt_rail.jpg)
-
-Screenshots are of Fallout 4, a game by Bethesda; all rights in it are its owners'.
-
-## What to expect on RDNA 4 (an estimate, not a measurement)
-
-RDNA 4 cards (Radeon RX 9000) have faster ray tracing hardware than RDNA 3 and can run AMD's FSR Ray Regeneration, a denoiser RDNA 3
-cards cannot use. **This project has not been run on one.** Estimated averages for a Radeon RX 9070 XT, same settings, RT on + FSR:
+RX 9000 (RDNA 4) cards have faster ray tracing hardware, and only they can use AMD's **FSR Ray Regeneration**, which cleans up ray-traced light. **We have
+not run this project on one**, so these RX 9070 XT numbers are an **estimate, not a measurement** (same settings, RT on + FSR):
 
 | View | RX 7900 XTX, measured | RX 9070 XT, estimated |
 |---|---|---|
@@ -87,15 +137,94 @@ cards cannot use. **This project has not been run on one.** Estimated averages f
 | Faneuil Hall courtyard, day | 145 | 145 to 175 |
 | The Third Rail entrance, Goodneighbor | 227 | 225 to 265 |
 
-That is from about the same speed to about 25% faster than the RX 7900 XTX, with the most to gain where ray tracing takes most of the frame. It is
+In short: about the same speed as an RX 7900 XTX, up to about 25% faster.
+
+**You can help.** Ray Regeneration is included but off by default, and has never been run. To try it, set the environment variable `F4RHI_RTDENOISE=fsr` before
+starting the game, and [tell us what you see](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues).
+
+<details>
+<summary><b>How the estimate was made</b></summary>
+
+The gain is largest where ray tracing takes most of the frame. The estimate is
 worked out from the time the RX 7900 XTX spent on ray tracing in each view, taking the RX 9070 XT as 5% to 35% faster in that part and 0% to 7%
 slower in the rest, the range of [TechSpot's comparison of the two cards](https://www.techspot.com/review/3191-radeon-9070-xt-vs-radeon-7900-xtx/)
 in other games. Drivers, the processor and the scene can move it outside this range.
 
 Ray Regeneration support is in the code as an option, off by default (`F4RHI_RTDENOISE=fsr`), and covers the indirect light only. Its inputs pass
-their offline tests, but it has never been run, so its picture and its cost are unknown and not part of the estimate. Results from RDNA 4 owners are welcome.
+their offline tests, but it has never been run, so its picture and its cost are unknown and not part of the estimate.
 
-## What this is
+</details>
+
+## Something wrong?
+
+Look at `f4rhi.log` in your game folder. It says in plain sentences what was switched on and why anything was not. Then
+[open an issue](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues) with your graphics card, your system and that log. The log can show folder names from your PC, so look through it first.
+
+**Known problem:** hard black patches on the entrance steps of the Concord museum with ray tracing on.
+
+<details>
+<summary><b>What happens on different machines, and what the log says</b></summary>
+
+`f4rhi.log` beside `f4rhi.dll` is written anew at every start. Its first lines say which mode, adapter and options
+are in effect, and every fallback says why in a sentence:
+
+| Machine | What happens |
+|---|---|
+| No Direct3D 12 | one message box (shown once), then the original Direct3D 11 renderer; `native mode failed` in the log |
+| Direct3D 12 without DXR 1.1 | the game's own shadows and lights; the log says the ray view could not be made |
+| No DLSS (not an NVIDIA card, or the DLL missing) | FSR upscaling, `FSR ...` |
+| Neither DLSS nor FSR | full resolution with the game's own anti-aliasing; `DLSS: ...` |
+| No Ray Reconstruction DLL | DLSS Super Resolution with our own denoisers |
+| Display without HDR, or HDR off in Windows | SDR; `HDR output: off: ...` |
+
+Only a person can check the Pip-Boy, VATS, the pause menu, scopes and workbenches; no test of ours sends input to the
+game. Section 5 of `docs\port\CHANGES.md` lists what is known and open.
+
+</details>
+
+<details>
+<summary><b>All about settings</b></summary>
+
+Start the game as usual (the launcher or `Fallout4.exe`). Nothing has to be set: the module starts in its play
+configuration (native Direct3D 12, ray-traced shadows and lights, DLSS quality with Ray Reconstruction or, without DLSS, FSR quality, HDR where the
+display has it on, Reflex). Ray-traced reflections are off; the Display row "Reflections" switches them on.
+
+- **Settings > Display** in the game shows our rows. Rows marked "(restart)" take effect at the next start. Choices
+  are saved in `f4rhi.ini` beside `f4rhi.dll`; delete the file to return to the defaults.
+- Every setting is also an environment variable of the same name (`F4RHI_DLSS=balanced`), which wins over the file.
+  `docs\port\release_defaults.md` lists the defaults; `docs\port\integration_switches.md` and section 4 of
+  `docs\port\CHANGES.md` list every switch.
+- `F4RHI_DEFAULTS=0` starts with everything off; `F4RHI_MODE=dx11` runs the original renderer through the module.
+- The first run compiles pipelines as things are first seen and stutters for it; they are kept in
+  `f4rhi_pipelines.bin*` beside the executable for the next run.
+- Set the game itself to borderless at your display's resolution.
+
+</details>
+
+## Who made this
+
+This is a modified version of someone else's great work:
+
+- **[theSchizz92/Fallout4-RT](https://github.com/theSchizz92/Fallout4-RT)**, by theSchizz92 and the f4rhi contributors, made the Direct3D 12 renderer, the ray
+  tracing and everything else this version starts from.
+- **[momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp)**, by momusdigital and the contributors named in `CREDITS.md`, rebuilt the game's source code,
+  which made all of it possible.
+- Claude Code significantly helped throughout.
+
+Neither project is responsible for the changes made here.
+
+**New in this version:** it builds without NVIDIA's software, has FSR upscaling with an Auto / DLSS / FSR setting, runs ray tracing faster on RX 7000 (RDNA 3) cards, has an optional
+hook for FSR Ray Regeneration on RDNA 4 (**never run yet**), and can be built and installed on Linux. Details: `docs\port\fsr.md`, `docs\port\amd_rt.md`,
+`devtools\linux\README.md`.
+
+---
+
+## For developers
+
+Everything below is for people who want to read the code or build it themselves. Players can stop here.
+
+<details>
+<summary><b>What this is, technically</b></summary>
 
 This tree is the [f4_decomp](https://github.com/momusdigital/f4_decomp) decompilation of Fallout 4 (at its commit
 `00cee10bb6d00c76f442f3a86f49d6588ce77835`) with a new renderer back end. The game's Direct3D 11 calls are carried
@@ -122,7 +251,10 @@ Read `LICENSE-f4rhi.md` for what is licensed and what is not.
 **State.** The original was developed and measured on one machine (RTX 5090, 3840 x 2160, Windows 11). The changes for AMD
 cards were developed and measured on a Radeon RX 7900 XTX under Linux. Other hardware has not been tried.
 
-## What changed against f4_decomp
+</details>
+
+<details>
+<summary><b>What changed against f4_decomp</b></summary>
 
 | Part | What |
 |---|---|
@@ -138,7 +270,10 @@ With `f4rhi.dll` deleted from the game folder, the rebuilt executable is the gam
 changes without the upstream source exist as a change set (made by `devtools\make_patchset.ps1`; its `MANIFEST.txt`
 lists every path).
 
-## What you need
+</details>
+
+<details>
+<summary><b>What you need to build it</b></summary>
 
 Nothing in this list is supplied here; each is obtained from its owner under its own licence.
 
@@ -158,7 +293,10 @@ Nothing in this list is supplied here; each is obtained from its owner under its
 
 RTXDI is not used by the build (the ReSTIR pass here is our own code).
 
-## Build
+</details>
+
+<details>
+<summary><b>Build</b></summary>
 
 All commands from the root of the tree, in PowerShell. Several scripts have defaults that are the paths of the
 machine they were written on; pass the parameters shown.
@@ -198,7 +336,10 @@ machine they were written on; pass the parameters shown.
    every distance in the menu; make it again only after installing a mod that changes grass or landscape. It is made
    from your game data: do not share it.
 
-## Install
+</details>
+
+<details>
+<summary><b>Install your own build</b></summary>
 
 Copy into your Fallout 4 folder (keep a copy of the original `Fallout4.exe`):
 
@@ -213,52 +354,16 @@ Copy into your Fallout 4 folder (keep a copy of the original `Fallout4.exe`):
 
 To go back: put the original `Fallout4.exe` back and delete `f4rhi.dll`.
 
-## Run and settings
+</details>
 
-Start the game as usual (the launcher or `Fallout4.exe`). Nothing has to be set: the module starts in its play
-configuration (native Direct3D 12, ray-traced shadows and lights, DLSS quality with Ray Reconstruction or, without DLSS, FSR quality, HDR where the
-display has it on, Reflex). Ray-traced reflections are off; the Display row "Reflections" switches them on.
-
-- **Settings > Display** in the game shows our rows. Rows marked "(restart)" take effect at the next start. Choices
-  are saved in `f4rhi.ini` beside `f4rhi.dll`; delete the file to return to the defaults.
-- Every setting is also an environment variable of the same name (`F4RHI_DLSS=balanced`), which wins over the file.
-  `docs\port\release_defaults.md` lists the defaults; `docs\port\integration_switches.md` and section 4 of
-  `docs\port\CHANGES.md` list every switch.
-- `F4RHI_DEFAULTS=0` starts with everything off; `F4RHI_MODE=dx11` runs the original renderer through the module.
-- The first run compiles pipelines as things are first seen and stutters for it; they are kept in
-  `f4rhi_pipelines.bin*` beside the executable for the next run.
-- Set the game itself to borderless at your display's resolution.
-
-## When something is wrong
-
-`f4rhi.log` beside `f4rhi.dll` is written anew at every start. Its first lines say which mode, adapter and options
-are in effect, and every fallback says why in a sentence:
-
-| Machine | What happens |
-|---|---|
-| No Direct3D 12 | one message box (shown once), then the original Direct3D 11 renderer; `native mode failed` in the log |
-| Direct3D 12 without DXR 1.1 | the game's own shadows and lights; the log says the ray view could not be made |
-| No DLSS (not an NVIDIA card, or the DLL missing) | FSR upscaling, `FSR ...` |
-| Neither DLSS nor FSR | full resolution with the game's own anti-aliasing; `DLSS: ...` |
-| No Ray Reconstruction DLL | DLSS Super Resolution with our own denoisers |
-| Display without HDR, or HDR off in Windows | SDR; `HDR output: off: ...` |
-
-Only a person can check the Pip-Boy, VATS, the pause menu, scopes and workbenches; no test of ours sends input to the
-game. Section 5 of `docs\port\CHANGES.md` lists what is known and open.
-
-## Tests
+<details>
+<summary><b>Tests</b></summary>
 
 Offline, without the game: `rhi\test_native.ps1` (the Direct3D 11 layer), `rhi\rt\test\build.ps1 -Run` (the
 ray-traced passes), `rhi\rt\test\build_rr.ps1 -Run` (Ray Reconstruction), and one script per feature folder. Several
 need an NVIDIA card; some need files made from your game data in `.local\`.
 
-## Credits
-
-- [theSchizz92/Fallout4-RT](https://github.com/theSchizz92/Fallout4-RT), by theSchizz92 and the f4rhi contributors: the
-  Direct3D 12 renderer, the ray tracing and everything else this version starts from.
-- [momusdigital/f4_decomp](https://github.com/momusdigital/f4_decomp), by momusdigital and the contributors named in
-  `CREDITS.md`: the decompiled source.
-- Claude Code significantly helped throughout. 
+</details>
 
 ## Licence
 
@@ -267,6 +372,8 @@ need an NVIDIA card; some need files made from your game data in `.local\`.
   grants no rights in Fallout 4, its code, its data, the libraries linked into it, or any trademark.
 - `third_party\zlib-1.2.7`: the zlib licence.
 - NVIDIA's SDKs, AMD's FSR SDK and its DLLs, Microsoft's compilers and SDKs, f4_decomp_exe: not included; theirs.
+
+- Screenshots are of Fallout 4, a game by Bethesda; all rights in it are its owners'.
 
 Fallout, Fallout 4, Bethesda and ZeniMax are trademarks of ZeniMax Media Inc. This project is not affiliated with or
 endorsed by them. Takedown requests for the decompiled source go to upstream's contact in `README_f4_decomp.md`; for
