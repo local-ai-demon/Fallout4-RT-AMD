@@ -621,6 +621,8 @@ inline void (*g_resizeHook)(int phase, UINT width, UINT height) = nullptr;
 // HDR output (n11_hdr.h; N11_SetHdr): what was asked for before the swap chain is made, and the caller's pass that turns
 // the float back buffer into the swap chain's encoding at the start of every Present.
 inline int g_hdrWant = 0;
+// The picture's size while the window is stretched over a screen (F4RHI_MONITOR, options\monitor.inl): what ResizeBuffers(0, 0) then means. 0: the window's size.
+inline UINT g_keepW = 0, g_keepH = 0;
 inline void (*g_presentEncode)(ID3D11Texture2D* back, ID3D11Texture2D* encoded) = nullptr;
 // The display the window is mostly on, as DXGI describes it now. Read only.
 inline bool HdrProbe(IDXGIFactory* factory, HWND window, N11HdrInfo* info)
@@ -836,6 +838,7 @@ struct SwapChain final : IDXGISwapChain {
         DXGI_SWAP_CHAIN_DESC1 d; real->GetDesc1(&d);
         if (!w || !h) {   // "the window's size": a minimised window has none, and DXGI would then make 8x8 buffers; the size in use is kept instead
             RECT rc = {}; GetClientRect(desc.OutputWindow, &rc); w = rc.right - rc.left; h = rc.bottom - rc.top;
+            if (g_keepW && g_keepH) { w = g_keepW; h = g_keepH; }   // the window is larger than the picture on purpose
             if (fullscreen && targetW && targetH) { w = targetW; h = targetH; }   // exclusive fullscreen: the display mode's size, which here is only remembered
             if (!w || !h || IsIconic(desc.OutputWindow)) { w = d.Width; h = d.Height; }
         }

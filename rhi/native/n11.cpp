@@ -171,4 +171,5 @@ extern "C" void N11_GpuProfStage(const char* name) { n11::Context* c = n11::g_de
 extern "C" void N11_GpuProfLabel(ID3D11Resource* r, const char* name) { n11::Context* c = n11::g_device ? n11::g_device->immediate : nullptr; n11::ResourceCore* core = c && c->prof && r && name ? n11::CoreOf(r) : nullptr; if (core) c->prof->SetLabel(core, name); }
 extern "C" void N11_SetConstantsHook(unsigned bytes, void (*hook)(void*)) { n11::g_cbHookBytes = bytes; n11::g_cbHook = hook; }
 extern "C" int N11_LoadStatCount() { return n11::kLsCount; }
+extern "C" void N11_KeepPicture(unsigned width, unsigned height) { n11::g_keepW = width; n11::g_keepH = height; }   // F4RHI_MONITOR (options\monitor.inl)
 extern "C" void N11_SetPresentBegin(void (*begin)()) { n11::g_presentBegin = begin; }

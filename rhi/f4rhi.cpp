@@ -4249,6 +4249,8 @@ __declspec(dllexport) void __stdcall F4RHI_Frame(void* rendererData, void* rende
                 else if (!strncmp(c, "opt ", 4)) {   // test: "opt F4RHI_NAME=VALUE": a live option changed for this run as the menu would, without writing f4rhi.ini
                     char* eq = strchr(c + 4, '='); if (eq) { *eq = 0; SetEnvironmentVariableA(c + 4, eq + 1); const bool took = OptionApply(0, c + 4, eq + 1); Log("console: opt %s = %s%s", c + 4, eq + 1, took ? "" : " (not a live option)"); } }
                 else if (!strcmp(c, "pausemenu")) { reinterpret_cast<void (*)()>(exe + 0xb7f980)(); Log("console: pausemenu: PauseMenu::TogglePauseMenu called (the menu opens, or closes when it is up, at the next processing of the interface's messages)"); }   // test: the pause menu without the keyboard (F4RHI_MENUSCALE)
+                // test: "mouse X Y": the message a pointer at that place of the window sends; the menu pointer's own place is logged by the next "mouse" (F4RHI_MONITOR)
+                else if (!strncmp(c, "mouse ", 6)) { int x = 0, y = 0; sscanf_s(c + 6, "%d %d", &x, &y); const char* mc = *reinterpret_cast<char**>(exe + 0x5a67210); int at[2] = { -1, -1 }; if (mc && !BadRead(mc, 0x40)) memcpy(at, mc + 0x24, 8); Log("console: menu pointer at %d %d; now moved to %d %d of the window", at[0], at[1], x, y); PostMessageA(g_gameWindow, WM_MOUSEMOVE, 0, MAKELPARAM(x, y)); }
                 else if (!strcmp(c, "loaded")) { waitLoad = true; waitLoadEnd = real + 15000; }   // (a load shorter than a second is not seen: after 15 s the list goes on)
                 else if (!strncmp(c, "dlssdump", 8)) { strncpy_s(g_dlssDump, c[8] == ' ' ? c + 9 : "dlss", _TRUNCATE); }   // DLSS's inputs of the next frame as pictures (F4RHI_DlssGame)
                 else if (!strncmp(c, "profile ", 8)) { char* sp = strrchr(c, ' '); double secs = sp > c + 8 ? atof(sp + 1) : 10; if (sp > c + 8) *sp = 0; strncpy_s(prof::label, c + 8, _TRUNCATE); prof::ask = 1; profUntil = now + secs * 1000; holdUntil = profUntil; }
@@ -7338,6 +7340,7 @@ static int PostScaleRestore(char* mgr);   // dlss/menu_scale.inl: F4RHI_POSTSCAL
 #include "dlss/load_scale.inl"   // F4RHI_LOADSCALE: loading screens drawn at the output size; export F4RHI_LoadScale
 #include "dlss/menu_scale.inl"   // F4RHI_PIPBOYSCALE: the render scale kept with the Pip-Boy open, export F4RHI_PipboyScale; F4RHI_POSTSCALE: effects after DLSS at the output size
 extern "C++" {   // (this stretch of the file is inside an extern "C" block; OptionsLog was declared outside it)
+#include "options/monitor.inl"        // F4RHI_MONITOR: which screen the window is on
 #include "options/options_glue.inl"   // the settings store inside this file: live changes, the "options:" log line, exports F4RHI_OptionCount / Info / Get / Set / Find
 #include "options/options_menu.inl"   // F4RHI_OPTIONS_MENU=1: the first step of our own options panel (F10)
 }
@@ -7480,6 +7483,7 @@ __declspec(dllexport) HRESULT __stdcall F4RHI_CreateDeviceAndSwapChain(IDXGIAdap
 {
     if (desc) g_gameWindow = desc->OutputWindow;
     TestSettings(true);
+    if (desc) monopt::Start(desc->OutputWindow, (int)desc->BufferDesc.Width, (int)desc->BufferDesc.Height);   // F4RHI_MONITOR: before anything asks which screen the window is on
     Log("F4RHI_CreateDeviceAndSwapChain: %ux%u, format %d, usage 0x%x, buffers %u, windowed %d, swap effect %d, flags 0x%x",
         desc ? desc->BufferDesc.Width : 0, desc ? desc->BufferDesc.Height : 0, desc ? (int)desc->BufferDesc.Format : 0, desc ? desc->BufferUsage : 0,
         desc ? desc->BufferCount : 0, desc ? desc->Windowed : 0, desc ? (int)desc->SwapEffect : 0, desc ? desc->Flags : 0);

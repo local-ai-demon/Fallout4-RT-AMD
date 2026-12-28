@@ -136,6 +136,7 @@ struct Table
         F4OPT("F4RHI_CASTERS", "Shadow caster feed", "Ray tracing", TOGGLE, RESTART, 0, 1, 1, "", "", "0", "Objects outside the view still cast ray-traced shadows."),
         F4OPT("F4RHI_CASTER_RANGE", "Caster range (units)", "Ray tracing", SLIDER, LIVE, 1000, 40000, 500, "", "", "10000", "How far from the camera objects are kept as shadow casters."),
         F4OPT("F4RHI_PLAYERSHADOW", "First-person body shadow", "Ray tracing", TOGGLE, LIVE, 0, 1, 1, "", "", "0", "The player's body casts a shadow in first person."),
+        F4OPT("F4RHI_MONITOR", "Monitor", "Display", CHOICE, LIVE, 0, 0, 0, "auto|1|2|3|4|5|6|7", "Auto|1|2|3|4|5|6|7", "auto", "The screen the game is on. A borderless window fills it; the resolution stays the one the game is set to."),
         F4OPT("F4RHI_PIPBOYLIGHT_MODE", "Pip-Boy light", "Ray tracing", CHOICE, LIVE, 0, 0, 0, "0|1|2", "Game's own|Shadows|Flashlight", "0", "The Pip-Boy light (and a helmet's lamp) casts ray-traced shadows, or shines ahead as a flashlight. Needs lamp shadows."),
         F4OPT("F4RHI_FG", "Frame generation", "Upscaling", CHOICE, RESTART, 0, 0, 0, "0|2|3|4|auto", "Off|2x|3x|4x|Automatic", "0", "DLSS frame generation: made-up pictures between the rendered ones. Smoother motion, more input delay. Needs an RTX 40 or newer card and nvngx_dlssg.dll; best with Reflex on."),
         F4OPT("F4RHI_REFLEX", "Reflex", "Latency", CHOICE, RESTART, 0, 0, 0, "0|1|2", "Off|On|On + boost", "0", "NVIDIA Reflex low latency."),

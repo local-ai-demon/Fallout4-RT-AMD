@@ -66,7 +66,8 @@ static void Draw(HDC dc, RECT rc)
 }
 static void Paint(HWND wnd) { PAINTSTRUCT ps; HDC dc = BeginPaint(wnd, &ps); RECT rc; GetClientRect(wnd, &rc); Draw(dc, rc); EndPaint(wnd, &ps); }
 static void FontFor(int px) { if (px != m.fontPx) { if (m.font) DeleteObject(m.font); m.font = CreateFontA(-px, 0, 0, 0, FW_NORMAL, 0, 0, 0, ANSI_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, FIXED_PITCH | FF_MODERN, "Consolas"); m.fontPx = px; } }
-static void SizeFor(int px, int* w, int* h) { const int line = px + px / 6, rows = f4opt::Count() + 9 /* group headings */ + 5; *w = px * 52; *h = rows * line + px; }
+static int OfferedCount() { const f4opt::Table& t = f4opt::T(); int n = 0; for (int i = 0; i < t.count; ++i) n += !t.o[i].offer || t.o[i].offer[0]; return n; }
+static void SizeFor(int px, int* w, int* h) { const int line = px + px / 6, rows = OfferedCount() + 9 /* group headings */ + 5; *w = px * 52; *h = rows * line + px; }
 
 static LRESULT CALLBACK Proc(HWND wnd, UINT msg, WPARAM wp, LPARAM lp)
 {

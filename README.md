@@ -31,6 +31,7 @@ The same Commonwealth you know, lit the way it should have been.
 | **Bounced light** | Light bounces once off walls and floors, so shade looks like shade instead of a flat grey |
 | **AMD FSR upscaling** | Gets back much of the fps that ray tracing costs. The menu has Auto, DLSS and FSR |
 | **Smoother play** | Work against stutter, shorter loads, and fixes for playing above 60 fps |
+| **Pick your monitor** | Choose which screen to play on, right in the menu. The game moves there at once and fills it |
 | **Settings in the game** | Everything is in the normal Settings > Display menu |
 
 Ray-traced metal reflections are there too, off by default. Turn on "Reflections" in the Display menu to try them.

@@ -21,6 +21,7 @@ static bool OptionApply(int, const char* name, const char* value)
     if (!strcmp(n, "POSTSCALE")) { g_menuScale.postAsked = -1; return true; }
     for (const char* k : { "WAVES", "FOG_BRIGHT", "FOG_FAR", "AIR", "GRASS_FAR" }) if (!strcmp(n, k)) return true;   // (read again within half a second, through f4opt::Env)
     if (!strncmp(n, "FOV_", 4)) { fovopt::again = true; return true; }
+    if (!strcmp(n, "MONITOR")) { monopt::Apply(g_gameWindow, value); return true; }
     if (!strcmp(n, "FLARESCALE")) { g_flareAsked = -1; return true; }
     return false;
 }
@@ -101,7 +102,8 @@ static bool IngameAsked() { static int v = -1; if (v < 0) v = EnvIs("F4RHI_OPTIO
 static int IngameOption(int row)
 {
     const f4opt::Table& t = f4opt::T(); if (row < 0) return -1;
-    auto offered = [&t](int i) { return !t.o[i].offer || t.o[i].offer[0]; };   // (the table's "not offered in menus" mark)
+    static const int monitorRow = f4opt::IndexOf("F4RHI_MONITOR"); static bool screens = false; if (row == 0) { std::string v, n; screens = monopt::Choices(v, n); }   // (no row with a single screen)
+    auto offered = [&t](int i) { return (!t.o[i].offer || t.o[i].offer[0]) && (i != monitorRow || screens); };   // (the table's "not offered in menus" mark)
     for (int i = 0; i < t.count; ++i) if (t.o[i].cls == f4opt::LIVE && offered(i) && row-- == 0) return i;
     for (const char* name : kIngameRestart) { const int i = f4opt::IndexOf(name); if (i >= 0 && t.o[i].cls != f4opt::LIVE && offered(i) && row-- == 0) return i; }
     return -1;
@@ -121,6 +123,7 @@ static IngameShape IngameShapeOf(int index, const F4RhiOptionInfo& in)
         else if (in.type == f4opt::SLIDER && k.hi > k.lo) { s.lo = k.lo < in.min ? in.min : k.lo; s.hi = k.hi > in.max ? in.max : k.hi; if (k.step > 0) s.step = k.step; }
         else if (in.type == f4opt::CHOICE && k.stepLabels && s.movieType == 1) s.names = k.stepLabels;
     }
+    if (!strcmp(in.name, "F4RHI_MONITOR")) { static std::string values, names; monopt::Choices(values, names); s.values = values.c_str(); s.names = names.c_str(); }   // the screens connected now
     return s;
 }
 static const char* IngamePart(const char* list, int at, size_t* len)   // element `at` of a '|' list, or null

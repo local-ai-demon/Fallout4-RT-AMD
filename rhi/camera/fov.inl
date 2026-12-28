@@ -10,8 +10,11 @@ namespace fovopt {
 static char* Exe() { static char* const e = reinterpret_cast<char*>(GetModuleHandleA(nullptr)); return e; }
 static const char* const kName[3] = { "F4RHI_FOV_FIRST", "F4RHI_FOV_HANDS", "F4RHI_FOV_THIRD" };
 static float* Place(int i) { if (i == 0) return reinterpret_cast<float*>(Exe() + 0x384e990); if (i == 2) return reinterpret_cast<float*>(Exe() + 0x384e978); char* camera = *reinterpret_cast<char**>(Exe() + 0x58ceb28); return camera ? reinterpret_cast<float*>(camera + 0x16c) : nullptr; }
-static float Read(int i) { __try { const float* p = Place(i); return p ? *p : 0; } __except (EXCEPTION_EXECUTE_HANDLER) { return 0; } }   // (0: no camera yet, or not in the game: a test)
-static bool Write(int i, float v) { __try { float* p = Place(i); if (!p) return false; *p = v; return true; } __except (EXCEPTION_EXECUTE_HANDLER) { return false; } }
+// (the work is in calls that are not inlined: clang only catches a fault inside a call)
+static __declspec(noinline) float ReadPlain(int i) { const float* p = Place(i); return p ? *p : 0; }
+static __declspec(noinline) bool WritePlain(int i, float v) { float* p = Place(i); if (!p) return false; *p = v; return true; }
+static float Read(int i) { __try { return ReadPlain(i); } __except (EXCEPTION_EXECUTE_HANDLER) { return 0; } }   // (0: no camera yet, or not in the game: a test)
+static bool Write(int i, float v) { __try { return WritePlain(i, v); } __except (EXCEPTION_EXECUTE_HANDLER) { return false; } }
 static std::atomic<bool> again{ true };   // the menu changed one of them
 static void Tick()   // every frame; looks every 30th, or at once after a change in the menu
 {

@@ -17,7 +17,7 @@ int main()
     auto get = reinterpret_cast<int (__cdecl*)(int, char*, int)>(GetProcAddress(dll, "F4RHI_OptionGet"));
     auto set = reinterpret_cast<int (__cdecl*)(int, const char*)>(GetProcAddress(dll, "F4RHI_OptionSet"));
     if (!count || !find || !info || !get || !set) { printf("FAIL: an F4RHI_Option export is missing\n"); return 1; }
-    const int n = count(); CHECK(n == 46); char v[64];
+    const int n = count(); CHECK(n == 47); char v[64];
     for (int i = 0; i < n; ++i) {
         F4RhiOptionInfo in = {}; in.size = sizeof in; CHECK(info(i, &in) == 1); CHECK(get(i, v, sizeof v) >= 0); CHECK(find(in.name) == i);
         printf("%2d %-26s %-7s %-8s %-12s %s\n", i, in.name, in.type == 0 ? "toggle" : in.type == 1 ? "choice" : "slider", in.cls == 0 ? "live" : "restart", v[0] ? v : "(unset)", in.label);
@@ -43,13 +43,14 @@ int main()
             printf("row %2d id %08x type %d value %.3f %s", rows, r.id, r.movieType, r.value, r.text); for (int c = 0; c < r.choiceCount; ++c) printf(" [%s]", r.choices[c]); printf("\n");
             CHECK(r.id >= 0xFF400000u && r.id < 0xFF400100u); CHECK(r.movieType >= 0 && r.movieType <= 2); CHECK((r.movieType == 1) == (r.choiceCount > 0)); CHECK(r.value >= 0 && (r.movieType == 1 || r.value <= 1));
         }
-        CHECK(rows == 32);   // the 19 live options that menus offer first, then 12 restart ones
+        const int screens = GetSystemMetrics(SM_CMONITORS) > 1 ? 1 : 0;   // the "Monitor" row is only there with two screens or more
+        CHECK(rows == 32 + screens);   // the 19 (20) live options that menus offer first, then the restart ones
         {   // no row writes over another: what each row handed out is still there when all have been asked for
             static Row all[64]; static char texts[64][96], names[64][8][40];
             for (int i = 0; i < rows; ++i) { all[i].size = sizeof(Row); rowOf(i, &all[i]); strcpy_s(texts[i], all[i].text); for (int c = 0; c < all[i].choiceCount; ++c) strcpy_s(names[i][c], all[i].choices[c]); }
             for (int i = 0; i < rows; ++i) { CHECK(!strcmp(texts[i], all[i].text)); for (int c = 0; c < all[i].choiceCount; ++c) CHECK(!strcmp(names[i][c], all[i].choices[c])); for (int j = 0; j < i; ++j) CHECK(all[i].text - all[j].text >= 96 || all[j].text - all[i].text >= 96); }
         }
-        for (int i = 0; i < rows; ++i) { r.size = sizeof r; rowOf(i, &r); F4RhiOptionInfo oi = {}; oi.size = sizeof oi; CHECK(info((int)(r.id - 0xFF400000u), &oi)); CHECK((oi.cls == 0) == (i < 19)); CHECK(!oi.offered || oi.offered[0]); CHECK(strcmp(oi.name, "F4RHI_PLAYERSHADOW") != 0); if (!strcmp(oi.name, "F4RHI_GI")) CHECK(r.movieType == 2 && r.choiceCount == 0 && r.value == 1.0); CHECK((strstr(r.text, "(restart)") != nullptr) == (oi.cls == 1)); }
+        for (int i = 0; i < rows; ++i) { r.size = sizeof r; rowOf(i, &r); F4RhiOptionInfo oi = {}; oi.size = sizeof oi; CHECK(info((int)(r.id - 0xFF400000u), &oi)); CHECK((oi.cls == 0) == (i < 19 + screens)); CHECK(!oi.offered || oi.offered[0]); CHECK(strcmp(oi.name, "F4RHI_PLAYERSHADOW") != 0); if (!strcmp(oi.name, "F4RHI_GI")) CHECK(r.movieType == 2 && r.choiceCount == 0 && r.value == 1.0); CHECK((strstr(r.text, "(restart)") != nullptr) == (oi.cls == 1)); }
         const unsigned base = 0xFF400000u; const int dlssAt = find("F4RHI_DLSS"), raysAt = find("F4RHI_GODRAYS_SCALE"), softAt = find("F4RHI_SOFTSHADOWS"), capAt = find("F4RHI_FPSCAP"), reachAt = find("F4RHI_CASTER_RANGE"), shadeAt = find("F4RHI_LIGHTSHADOWS_SHADE");
         auto flush = reinterpret_cast<int (__cdecl*)()>(GetProcAddress(dll, "F4RHI_OptionsFlush")); CHECK(flush != nullptr);
         auto inFile = [&](const char* line) { char ini[MAX_PATH]; strcpy_s(ini, path); strcpy_s(strrchr(ini, '\\') + 1, 16, "f4rhi.ini"); FILE* f = nullptr; static char text[8192]; size_t n = 0; if (!fopen_s(&f, ini, "rb") && f) { n = fread(text, 1, sizeof text - 1, f); fclose(f); } text[n] = 0; return strstr(text, line) != nullptr; };

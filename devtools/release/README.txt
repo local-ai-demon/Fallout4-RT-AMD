@@ -28,6 +28,8 @@ Try it with a backup of your saves. Mods that hook the exe, such as F4SE, have n
 SETTINGS
 In the game: Settings > Display. Rows marked "(restart)" need a restart.
 The game's own detail presets (Low to Ultra) are in its launcher; without one it runs close to Medium.
+"Monitor" picks the screen to play on, at once. In borderless the game fills that screen and keeps its resolution.
+The row is only there with two or more screens.
 For more fps, set Upscaling to Balanced or Performance. Set the game to borderless at your screen's resolution.
 The first minutes stutter while shaders are prepared; that goes away.
 
