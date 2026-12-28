@@ -31,7 +31,7 @@ The same Commonwealth you know, lit the way it should have been.
 | **Bounced light** | Light bounces once off walls and floors, so shade looks like shade instead of a flat grey |
 | **AMD FSR upscaling** | Gets back much of the fps that ray tracing costs. The menu has Auto, DLSS and FSR |
 | **Smoother play** | Work against stutter, shorter loads, and fixes for playing above 60 fps |
-| **Pick your monitor** | Choose which screen to play on, right in the menu. The game moves there at once and fills it |
+| **Pick your monitor** | Choose which screen to play on, right in the menu. The game moves there at once and fills it (new in v1.1 alpha 1) |
 | **Settings in the game** | Everything is in the normal Settings > Display menu |
 
 Ray-traced metal reflections are there too, off by default. Turn on "Reflections" in the Display menu to try them.
@@ -47,11 +47,13 @@ Ray-traced metal reflections are there too, off by default. Turn on "Reflections
 | NVIDIA or Intel card with ray tracing | Not tested. The download has no DLSS files |
 | Linux with Proton | Yes, tested |
 | Windows 10 or 11, 64-bit | Should work, not tested on a real Windows PC yet |
-| F4SE and other mods that hook the exe | Not tested, and F4SE probably will not work |
+| Ordinary mods (`.esp`, `.esm`, `.ba2`, textures) | Should work, not tested |
+| F4SE and mods that need it | Not tested, may not work |
 
 ## Install
 
 **Back up your saves first.** Then [download the latest release](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases) and unpack the whole zip.
+**v1.1 alpha 1** has the newest features and the least testing; **v1.0 beta 1** is the steadier choice.
 
 **Linux** (needs Steam with Proton Experimental installed)
 

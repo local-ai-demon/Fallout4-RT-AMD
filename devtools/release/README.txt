@@ -1,4 +1,4 @@
-FALLOUT 4 RT FOR AMD CARDS  (beta)
+FALLOUT 4 RT FOR AMD CARDS  (test version)
 Direct3D 12, ray tracing and AMD FSR upscaling for Fallout 4 1.10.163.
 
 YOU NEED
@@ -23,7 +23,7 @@ INSTALL ON LINUX
    from the launcher you used before.
 
 The installer keeps your original exe as Fallout4_original.exe and changes nothing if your exe is not the right one.
-Try it with a backup of your saves. Mods that hook the exe, such as F4SE, have not been tested and will probably not work.
+Try it with a backup of your saves. No mods have been tested. Ordinary ones should work; F4SE and mods that need it may not.
 
 SETTINGS
 In the game: Settings > Display. Rows marked "(restart)" need a restart.
