@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> ## This project has moved to [Afterglow](https://github.com/local-ai-demon/afterglow)
+> All new work happens there: ray-traced lighting, frame generation, low latency, volumetric smoke and more.
+> Afterglow is a plugin for the Fallout 4 Script Extender (F4SE), so it no longer changes `Fallout4.exe`.
+>
+> **Afterglow has no ready-made download yet**, only source code. The [last releases of this version](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases)
+> stay up, but will not get updates. Before you switch, uninstall this version to get your original `Fallout4.exe` back.
+>
+> Questions and problems: please use [Afterglow's Issues page](https://github.com/local-ai-demon/afterglow/issues).
+
 <div align="center">
 
 # Fallout 4 RT for AMD
@@ -8,7 +18,7 @@ Lamps that cast shadows. Alleys that are actually dark. Firelight that glows on 
 The same Commonwealth you know, lit the way it should have been.
 
 [![Release](https://img.shields.io/github/v/release/local-ai-demon/Fallout4-RT-AMD?include_prereleases&label=download&color=red)](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases)
-[![Issues](https://img.shields.io/github/issues/local-ai-demon/Fallout4-RT-AMD)](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues)
+[![Issues](https://img.shields.io/github/issues/local-ai-demon/afterglow)](https://github.com/local-ai-demon/afterglow/issues)
 
 ### [Download](https://github.com/local-ai-demon/Fallout4-RT-AMD/releases) &nbsp;|&nbsp; [Install](#install) &nbsp;|&nbsp; [Pictures](#see-the-difference) &nbsp;|&nbsp; [FPS](#how-fast-is-it) &nbsp;|&nbsp; [Help](#something-wrong)
 
@@ -143,7 +153,7 @@ not run this project on one**, so these RX 9070 XT numbers are an **estimate, no
 In short: about the same speed as an RX 7900 XTX, up to about 25% faster.
 
 **You can help.** Ray Regeneration is included but off by default, and has never been run. To try it, set the environment variable `F4RHI_RTDENOISE=fsr` before
-starting the game, and [tell us what you see](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues).
+starting the game, and [tell us what you see](https://github.com/local-ai-demon/afterglow/issues).
 
 <details>
 <summary><b>How the estimate was made</b></summary>
@@ -161,7 +171,7 @@ their offline tests, but it has never been run, so its picture and its cost are 
 ## Something wrong?
 
 Look at `f4rhi.log` in your game folder. It says in plain sentences what was switched on and why anything was not. Then
-[open an issue](https://github.com/local-ai-demon/Fallout4-RT-AMD/issues) with your graphics card, your system and that log. The log can show folder names from your PC, so look through it first.
+[open an issue](https://github.com/local-ai-demon/afterglow/issues) with your graphics card, your system and that log. The log can show folder names from your PC, so look through it first.
 
 **Known problem:** hard black patches on the entrance steps of the Concord museum with ray tracing on.
 
